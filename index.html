@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="layout">
+
+        <main class="main">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 class="topbar-city" id="topbar-city">—</h2>
+                    <form class="search-form" id="search-form" autocomplete="off">
+                        <span class="material-symbols-outlined search-icon-material">search</span>
+                        <input type="text" id="search-input" placeholder="Buscar otras ciudades..." />
+                    </form>
+                </div>
+            </header>
+
+            <div class="dashboard" id="dashboard">
+
+                <div class="state-loading" id="state-loading">
+                    <div class="spinner"></div>
+                    <span>Cargando datos...</span>
+                </div>
+
+                <div class="state-error hidden" id="state-error">
+                    <span class="material-symbols-outlined error-icon">error</span>
+                    <strong id="error-title">Ciudad no encontrada</strong>
+                    <span id="error-msg">Verificá el nombre e intentá de nuevo.</span>
+                </div>
+
+                <div class="dash-content hidden" id="dash-content">
+
+                    <div class="top-grid">
+
+                        <div class="temp-card" id="temp-card">
+                            <div class="temp-card-info">
+                                <div class="temp-condition-row">
+                                    <span class="material-symbols-outlined condition-icon-sm" id="condition-icon-sm"
+                                        style="font-variation-settings:'FILL' 1">thunderstorm</span>
+                                    <h2 class="condition-text" id="condition-text">—</h2>
+                                </div>
+                                <div class="temp-row">
+                                    <span class="temp-big" id="temp-big">—</span>
+                                    <div class="temp-side">
+                                        <span class="feels-like-text" id="feels-like-text">Sensación —°C</span>
+                                        <span class="local-time-text" id="local-time-text">Local: —</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined temp-card-bg-icon" id="temp-card-bg-icon"
+                                style="font-variation-settings:'FILL' 1">thunderstorm</span>
+                        </div>
+
+                        <div class="side-cards">
+                            <div class="side-card">
+                                <div class="side-card-header">
+                                    <span class="side-card-label">Visibilidad</span>
+                                    <span
+                                        class="material-symbols-outlined side-card-icon primary-icon">visibility</span>
+                                </div>
+                                <p class="side-card-value" id="visibility">—</p>
+                                <p class="side-card-sub" id="visibility-label">—</p>
+                            </div>
+                            <div class="side-card side-card-alt">
+                                <div class="sun-cycle-row">
+                                    <div class="sun-time-group">
+                                        <span class="material-symbols-outlined sun-icon">light_mode</span>
+                                        <span class="sun-time" id="sunrise">—</span>
+                                    </div>
+                                    <div class="sun-cycle-line"></div>
+                                    <div class="sun-time-group">
+                                        <span class="sun-time" id="sunset">—</span>
+                                        <span class="material-symbols-outlined sunset-icon">dark_mode</span>
+                                    </div>
+                                </div>
+                                <p class="sun-cycle-label">Ciclo Solar Diario</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap blue-icon">
+                                <span class="material-symbols-outlined">humidity_percentage</span>
+                            </div>
+                            <div>
+                                <p class="metric-label">Humedad</p>
+                                <p class="metric-value" id="humidity">—</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap primary-icon-wrap">
+                                <span class="material-symbols-outlined">air</span>
+                            </div>
+                            <div>
+                                <p class="metric-label">Viento</p>
+                                <p class="metric-value" id="wind">—</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap teal-icon">
+                                <span class="material-symbols-outlined">compress</span>
+                            </div>
+                            <div>
+                                <p class="metric-label">Presión</p>
+                                <p class="metric-value" id="pressure">—</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-wrap orange-icon">
+                                <span class="material-symbols-outlined">wb_sunny</span>
+                            </div>
+                            <div>
+                                <p class="metric-label">Índice UV</p>
+                                <p class="metric-value" id="uv">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <div class="forecast-header">
+                            <h3 class="forecast-title">
+                                <span class="forecast-title-accent"></span>
+                                Pronóstico 6 Días
+                            </h3>
+                        </div>
+                        <div class="forecast-grid" id="forecast-grid"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
